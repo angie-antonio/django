@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Nuevo Producto{% endblock %}
+{% block content %}
+<h2>Agregar producto</h2>
+<form method="post">
+  {% csrf_token %}
+
+  <p>
+    {{ form.nombre.label_tag }}<br>
+    {{ form.nombre }}
+  </p>
+
+  <p>
+    {{ form.descripcion.label_tag }}<br>
+    {{ form.descripcion }}
+  </p>
+
+  <p>
+    {{ form.precio.label_tag }}<br>
+    {{ form.precio }}
+  </p>
+
+  <p>
+    {{ form.disponible.label_tag }}<br>
+    {{ form.disponible }}
+  </p>
+
+  <p>
+    {{ form.tallas_disponibles.label_tag }}<br>
+    <small>Separar tallas con comas (S,M,L,XL)</small><br>
+    {{ form.tallas_disponibles }}
+  </p>
+
+  <button type="submit" class="btn btn-success">Guardar</button>
+</form>
+{% endblock %}
+
+<p><strong>Disponibilidad:</strong> {% if producto.disponible %}Sí{% else %}No{% endif %}</p>
+<p><strong>Tallas:</strong> {{ producto.tallas_disponibles }}</p>

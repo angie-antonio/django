@@ -1,0 +1,14 @@
+<h2>Detalle del Pedido</h2>
+
+<p><strong>Cliente:</strong> {{ pedido.cliente.nombre }}</p>
+<p><strong>Fecha:</strong> {{ pedido.creado_en }}</p>
+<p><strong>Pagado:</strong> {{ pedido.pagado|yesno:"Si,No" }}</p>
+
+<h3>Productos:</h3>
+<ul>
+    {% for item in pedido.items.all %}
+        <li>{{ item.producto.nombre }} — {{ item.cantidad }} x ${{ item.precio }}</li>
+    {% endfor %}
+</ul>
+
+<a href="/pedido/crear/">Crear otro pedido</a>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Opiniones Registradas</h2>
+  <ul>
+ {% if opiniones %}
+    {% for o in opiniones %}
+      <p><strong>{{ o.nombre_cliente }}</strong> — 
+        Calificación: <strong>{{ o.calificacion_datos }}/10</strong><strong>{{ o.producto.nombre }}</strong> — 
+         {% if o.opinion_producto %}
+            <span style="color:green;">Lo recomienda</span>
+         {% else %}
+            <span style="color:red;">No lo recomienda</span>
+         {% endif %}
+      </p>
+    {% endfor %}
+  {% else %}
+    <p>No hay opiniones registradas todavía.</p>
+  {% endif %}
+  </ul>
+  <a href="{% url 'opiniones:crear_opinion' %}">Agregar nueva opinión</a>
+{% endblock %}
+

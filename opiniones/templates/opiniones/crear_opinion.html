@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Opinion</title>
+</head>
+<body>
+    <h1>Registrar Opinion del Producto</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Guardar Opinion</button>
+    </form>
+
+    <br>
+    <a href="{% url 'opiniones:lista_opiniones' %}">
+        <button>Ver Comentarios Guardados</button>
+    </a>
+</body>
+</html>

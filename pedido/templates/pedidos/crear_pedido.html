@@ -1,0 +1,19 @@
+<h2>Crear Pedido</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <h3>Datos del pedido</h3>
+    {{ pedido_form.as_p }}
+
+    <h3>Productos</h3>
+    {{ formset.management_form }}
+
+    {% for form in formset %}
+        <div style="border:1px solid #e11cdd; padding:10px; margin-bottom:10px;">
+            {{ form.as_p }}
+        </div>
+    {% endfor %}
+
+    <button type="submit">Guardar Pedido</button>
+</form>

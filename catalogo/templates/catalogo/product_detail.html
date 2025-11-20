@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ producto.nombre }}{% endblock %}
+
+{% block content %}
+<h2>{{ producto.nombre }}</h2>
+<p>{{ producto.descripcion }}</p>
+<p><strong>Precio:</strong> ${{ producto.precio }}</p>
+
+{% if producto.disponible %}
+  <p style="color:green;"><strong>Disponible</strong></p>
+{% else %}
+  <p style="color:red;"><strong>Agotado</strong></p>
+{% endif %}
+
+{% if producto.tallas.exists %}
+  <p><strong>Tallas disponibles:</strong></p>
+  <form action="{% url 'catalogo:hacer_pedido' %}" method="post">
+    {% csrf_token %}
+    {% for talla in producto.tallas.all %}
+      <label>
+        <input type="radio" name="talla" value="{{ talla.id }}"> {{ talla.nombre }}
+      </label>
+    {% endfor %}
+    <input type="hidden" name="producto_id" value="{{ producto.id }}">
+    <br><br>
+    <button type="submit" class="btn btn-primary">Comprar este producto</button>
+  </form>
+{% else %}
+  <p>No hay tallas disponibles</p>
+{% endif %}
+
+{% endblock %}
